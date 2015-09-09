@@ -101,18 +101,17 @@ For example, to split the test suite into 10 shards and run only the tests group
 
 The Espresso testing framework provides a set of APIs to build UI tests to test user flows within an app. These APIs let you write automated UI tests that are concise and that run reliably. Espresso is well-suited for writing white box-style automated tests, where the test code utilizes implementation code details from the app under test.  
 The key features of the Espresso testing framework include:  
-
-    - Flexible APIs for view and adapter matching in target apps.  
-    - An extensive set of action APIs to automate UI interactions.  
-    - UI thread synchronization to improve test reliability.  
+ - Flexible APIs for view and adapter matching in target apps.  
+ - An extensive set of action APIs to automate UI interactions.  
+ - UI thread synchronization to improve test reliability.  
 
 #####View matching  
 
 The `Espresso.onView()` method lets you access a UI component in the target app and interact with it. The method accepts a Matcher argument and searches the view hierarchy to locate a corresponding View instance that meets some given criteria. You can refine searches by specifying such criteria as:  
-    - The class name of the view  
-    - The content description of the view  
-    - The `R.id` of the view  
-    - Text displayed in the view  
+ - The class name of the view  
+ - The content description of the view  
+ - The `R.id` of the view  
+ - Text displayed in the view  
 
 If the search is successful, the `onView()` method returns a reference which lets you perform user actions and test assertions against the target view.
 
@@ -125,12 +124,11 @@ Instead, use the `Espresso.onData()` method to access a target view element. The
 #####Action APIs  
 
 Typically, you test an app by performing some user interactions against the app’s user interface. You can easily automate these actions in your test by using the ViewActions API. You can perform such UI interactions as:  
-
-    - View clicks  
-    - Swipes  
-    - Key and button presses  
-    - Typing text  
-    - Opening a link  
+ - View clicks  
+ - Swipes  
+ - Key and button presses  
+ - Typing text  
+ - Opening a link  
 
 For example, to simulate entering a string value and pressing a button to submit the value, you can write an automated test script like this. The `ViewInteraction.perform()` and `DataInteraction.perform()` methods take one or more `ViewAction` arguments and run the actions in the order provided.  
 
@@ -150,41 +148,40 @@ Tests on Android devices can fail randomly because of timing issues. This testin
 ##UI Automator  
 The UI Automator testing framework provides a set of APIs to build UI tests that perform interactions on user apps and system apps. The UI Automator APIs allows you to perform operations such as opening the Settings menu or the app launcher in a test device. The UI Automator testing framework is well-suited for writing black box-style automated tests, where the test code does not rely on internal implementation details of the target app.
 
-The key features of the UI Automator testing framework include:
+The key features of the UI Automator testing framework include:  
+ - A viewer to inspect layout hierarchy. For more information, see UI Automator Viewer.
+An API to retrieve state information and perform operations on the target device. For more information, see Access to device state.  
+ - APIs that support cross-app UI testing.  
 
-A viewer to inspect layout hierarchy. For more information, see UI Automator Viewer.
-An API to retrieve state information and perform operations on the target device. For more information, see Access to device state.
-APIs that support cross-app UI testing. For more information, see UI Automator APIs .
 Requires Android 4.3 (API level 18) or higher.  
 
-UI Automator Viewer
+#####UI Automator Viewer  
 
-The uiautomatorviewer tool provides a convenient GUI to scan and analyze the UI components currently displayed on an Android device. You can use this tool to inspect the layout hierarchy and view the properties of UI components that are visible on the foreground of the device. This information lets you create more fine-grained tests using UI Automator, for example by creating a UI selector that matches a specific visible property.
+The `uiautomatorviewer` tool provides a convenient GUI to scan and analyze the UI components currently displayed on an Android device. You can use this tool to inspect the layout hierarchy and view the properties of UI components that are visible on the foreground of the device. This information lets you create more fine-grained tests using UI Automator, for example by creating a UI selector that matches a specific visible property.  
 
-The uiautomatorviewer tool is located in the <android-sdk>/tools/ directory.
+The `uiautomatorviewer` tool is located in the `<android-sdk>/tools/ directory`.
 
-Access to device state
+#####Access to device state  
 
-The UI Automator testing framework provides a UiDevice class to access and perform operations on the device on which the target app is running. You can call its methods to access device properties such as current orientation or display size. The UiDevice class also let you perform actions such as:
+The UI Automator testing framework provides a `UiDevice` class to access and perform operations on the device on which the target app is running. You can call its methods to access device properties such as current orientation or display size. The `UiDevice` class also let you perform actions such as:  
+ - Change the device rotation  
+ - Press a D-pad button  
+ - Press the Back, Home, or Menu buttons  
+ - Open the notification shade  
+ - Take a screenshot of the current window  
+For example, to simulate a Home button press, call the `UiDevice.pressHome()` method.  
 
-Change the device rotation
-Press a D-pad button
-Press the Back, Home, or Menu buttons
-Open the notification shade
-Take a screenshot of the current window
-For example, to simulate a Home button press, call the UiDevice.pressHome() method.
+#####UI Automator APIs  
 
-UI Automator APIs
+The UI Automator APIs allow you to write robust tests without needing to know about the implementation details of the app that you are targeting. You can use these APIs to capture and manipulate UI components across multiple apps:  
+ - UiCollection: Enumerates a container's UI elements for the purpose of counting, or targeting sub-elements by their visible text or content-description property.  
+ - UiObject: Represents a UI element that is visible on the device.  
+ - UiScrollable: Provides support for searching for items in a scrollable UI container.  
+ - UiSelector: Represents a query for one or more target UI elements on a device.  
+ - Configurator: Allows you to set key parameters for running UI Automator tests.  
 
-The UI Automator APIs allow you to write robust tests without needing to know about the implementation details of the app that you are targeting. You can use these APIs to capture and manipulate UI components across multiple apps:
-
-UiCollection: Enumerates a container's UI elements for the purpose of counting, or targeting sub-elements by their visible text or content-description property.
-UiObject: Represents a UI element that is visible on the device.
-UiScrollable: Provides support for searching for items in a scrollable UI container.
-UiSelector: Represents a query for one or more target UI elements on a device.
-Configurator: Allows you to set key parameters for running UI Automator tests.
-For example, the following code shows how you can write a test script that brings up the default app launcher in the device:
-
+For example, the following code shows how you can write a test script that brings up the default app launcher in the device:  
+````java
 // Initialize UiDevice instance
 mDevice = UiDevice.getInstance(getInstrumentation());
 
@@ -198,4 +195,4 @@ UiObject allAppsButton = mDevice
 
 // Perform a click on the button to bring up the launcher
 allAppsButton.clickAndWaitForNewWindow();
-To learn more about using UI Automator, see the API reference and Testing UI for Multiple Apps training.
+````  
